@@ -12,7 +12,7 @@ import xyz.nucleoid.fantasy.FantasyDimensionOptions;
 public class WorldGenSettingsMixin {
 
     @ModifyArg(
-            method = "of(Lnet/minecraft/world/level/levelgen/WorldOptions;Lnet/minecraft/core/RegistryAccess;)Lnet/minecraft/world/level/levelgen/WorldGenSettings;",
+            method = "of(Lnet/minecraft/world/level/levelgen/WorldOptions;Lnet/minecraft/core/HolderLookup$Provider;)Lnet/minecraft/world/level/levelgen/WorldGenSettings;",
             at = @At(
                     value = "INVOKE",
                     target = "Lnet/minecraft/world/level/levelgen/WorldGenSettings;<init>(Lnet/minecraft/world/level/levelgen/WorldOptions;Lnet/minecraft/world/level/levelgen/WorldDimensions;)V"

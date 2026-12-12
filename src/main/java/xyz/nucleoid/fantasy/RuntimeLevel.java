@@ -9,7 +9,6 @@ import net.minecraft.util.Util;
 import net.minecraft.world.clock.ServerClockManager;
 import net.minecraft.world.level.CustomSpawner;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.dimension.LevelStem;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.storage.LevelStorageSource;
@@ -49,8 +48,6 @@ public class RuntimeLevel extends ServerLevel {
                 new RuntimeLevelData(server.getWorldData(), config),
                 dimension,
                 dimensionOptions,
-                false,
-                BiomeManager.obfuscateSeed(config.getSeed()),
                 ImmutableList.of(),
                 config.shouldTickTime()
         );
@@ -59,12 +56,12 @@ public class RuntimeLevel extends ServerLevel {
     }
 
     protected RuntimeLevel(MinecraftServer server, Executor executor, LevelStorageSource.LevelStorageAccess levelStorage, ServerLevelData levelData, ResourceKey<Level> dimension,
-                           LevelStem levelStem, boolean isDebug, long biomeZoomSeed, List<CustomSpawner> customSpawners, boolean tickTime, Style style,
+                           LevelStem levelStem, List<CustomSpawner> customSpawners, boolean tickTime, Style style,
                            @Nullable GameRules gameRules, @Nullable ServerClockManager clockManager) {
         this.style = style;
         this.rules = gameRules;
         this.clockManager = clockManager;
-        super(server, executor, levelStorage, levelData, dimension, levelStem, isDebug, biomeZoomSeed, customSpawners, tickTime);
+        super(server, executor, levelStorage, levelData, dimension, levelStem, customSpawners, tickTime);
     }
 
     @Override

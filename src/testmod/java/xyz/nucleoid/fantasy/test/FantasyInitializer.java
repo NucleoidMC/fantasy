@@ -1,10 +1,10 @@
 package xyz.nucleoid.fantasy.test;
 
-import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.logging.LogUtils;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.minecraft.commands.arguments.BooleanArgument;
 import net.minecraft.commands.arguments.IdentifierArgument;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -76,11 +76,11 @@ public final class FantasyInitializer implements ModInitializer {
 
             dispatcher.register(literal("fantasy_open").then(
                     argument("name", IdentifierArgument.id())
-                            .then(argument("temp", BoolArgumentType.bool())
+                            .then(argument("temp", BooleanArgument.bool())
                                     .executes((context -> {
                                         var source = context.getSource();
                                         try {
-                                            var temp = BoolArgumentType.getBool(context, "temp");
+                                            var temp = BooleanArgument.getBool(context, "temp");
                                             var ref = new Object() {
                                                 long t = System.currentTimeMillis();
                                             };
