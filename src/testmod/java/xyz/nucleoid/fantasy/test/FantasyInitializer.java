@@ -90,6 +90,7 @@ public final class FantasyInitializer implements ModInitializer {
                                             RuntimeLevelHandle x;
                                             var config = new RuntimeLevelConfig()
                                                     .setGenerator(source.getServer().overworld().getChunkSource().getGenerator())
+                                                    .setDimensionType(BuiltinDimensionTypes.OVERWORLD)
                                                     .setGameRule(GameRules.BLOCK_DROPS, false)
                                                     .setSeed(id.hashCode());
 
